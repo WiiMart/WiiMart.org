@@ -63,7 +63,7 @@ async function showErrorResult() {
         issueOutput.innerHTML = "Invalid error code. Please enter a valid 6-digit error code.<br>(The error might not be filed yet, if you have any issue, please join the Discord server for support.)";
         issueFix.style.display = "none";
     }
-    if (!codeInput) {
+    if (!codeInput || !/^(?!0+$)\d{1,6}$/.test(codeInput)) {
         showError();
     }
     const [apiDesc,apiFix] = await getErrorWithAPI(codeInput);
