@@ -5,7 +5,7 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <script src="meta/music.js" defer></script>
     <script src="meta/loader.js" defer></script>
-    <script src="meta/error.js" defer></script>
+    <script src="meta/error.js"></script>
     <script src="meta/support.js" defer></script>
     <title>Support for WiiMart</title>
     <meta property="og:title" content="Support for WiiMart">
@@ -48,13 +48,14 @@
         <h2>Error Code Checker <b style="color:red">BETA</b></h2>
         <input type="text" inputmode="numeric" pattern="[0-9]{1,6}" maxlength="6" id="errorCode" aria-label="Error code"><br>
         <button type="button" id="submitBtn" style="margin-bottom:10px">Submit</button>
-        <p style="color:grey;font-size:smaller;margin:0 auto;">Want to contribute to this? Go see the <a href="https://github.com/WiiMart/WiiMart.org/blob/main/meta/error.js" target="_blank" rel="noopener noreferrer">error.js</a> file over at GitHub.</p>
+        <p style="color:grey;font-size:smaller;margin:0 auto;">Error API status: <span id="status"></span></p>
     </div>
 
 
     <div class="box" id="results" aria-live="polite" aria-atomic="true" style="transition:.3s ease-in-out; text-align:center;">
         <h2 id="code"><span class="visually-hidden">Error code</span></h2>
-        <p id="issue"></p>
+        <p id="issue">&hellip;</p>
+        <p id="fix">&hellip;</p>
         <p><a href="#input" data-reset-error style="color: #FF4242;cursor:pointer;text-align:center;text-decoration:underline;"><b>Check another error</b></a></p>
     </div>
 
@@ -188,6 +189,14 @@
 </div>
 
 <footer><p>The WiiMart Team is not affiliated with Nintendo or any related parties. To contact, please send an email to <a href="mailto:wiimart@post.com"><b>wiimart@post.com</b></a>.</p></footer>
-
+<script>
+    var id = document.getElementById("status");
+    Promise.all([checkAPIIsUp()]).then(([finalUptime]) => {
+        if (id) {
+            id.style.cssText = `color:${finalUptime ? "green" : "red"};font-weight:bold`;
+            id.innerText = finalUptime ? "Up" : "Down";
+        }
+    });
+</script>
 </body>
 </html>
