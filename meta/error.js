@@ -59,12 +59,15 @@ async function showErrorResult() {
     label.className = "visually-hidden";
     label.textContent = "Error code";
     function showError() {
+        inputDiv.style.display = "none";
+        resultsDiv.style.display = "block";
         codeOutput.replaceChildren(label, document.createTextNode("Error!"));
         issueOutput.innerHTML = "Invalid error code. Please enter a valid 6-digit error code.<br>(The error might not be filed yet, if you have any issue, please join the Discord server for support.)";
         issueFix.style.display = "none";
     }
     if (!codeInput || !/^(?!0+$)\d{1,6}$/.test(codeInput)) {
         showError();
+        return undefined;
     }
     const [apiDesc,apiFix] = await getErrorWithAPI(codeInput);
     if (apiDesc !== null && apiFix !== null) {
@@ -73,6 +76,7 @@ async function showErrorResult() {
         issueFix.innerHTML = apiFix ? apiFix : "No solution to this error code. It may be added soon.";
     } else {
         showError();
+        return undefined;
     }
     inputDiv.style.display = "none";
     resultsDiv.style.display = "block";
