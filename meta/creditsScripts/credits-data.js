@@ -1,0 +1,1 @@
+/* Contains credit information for the website */
