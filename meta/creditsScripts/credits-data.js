@@ -16,7 +16,7 @@ category.start("#4fa7ff", "Shop Developers");
 personnel.add(
     "Ocarina",
     "is the creator of WiiMart! He began working on it after the unsuccess of Rii Shop. As the owner, he maintains the shop entirely.",
-    "media/pfp-ocarina.png",
+    "media/profiles/pfp-ocarina.png",
     "media/sound-zelda.mp3",
     socialBtn("https://github.com/Ocarinaoftime", "GitHub"),
     socialBtn("https://www.youtube.com/@Epicboss16", "YouTube"),
@@ -33,7 +33,8 @@ category.start("#784fff", "Contributors");
 personnel.add(
     "Saulfabreg",
     "is one of the Virtual Console inject creators. They've made injects for Nintendo 64 and NES.",
-    "media/pfp-saul.png",
+    "media/profiles/pfp-saul.png",
+    "media/sound-vc.mp3",
     socialBtn("https://saulfabreg-wiivc.blogspot.com/", "Website"),
     socialBtn("https://x.com/saulfabregwiivc", "Twitter"),
     socialBtn("https://www.youtube.com/@saulfabregwiivc", "YouTube")
