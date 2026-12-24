@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <script src="meta/music.js" defer></script>
+    <script src="meta/loader.js" defer></script>
+    <script src="meta/upload.js" defer></script>
+    <title>Upload a ROM</title>
+    <meta property="og:title" content="Upload a ROM">
+    <meta property="og:description" content="Upload your WAD to WiiMart.">
+    <meta property="og:image" content="https://wiimart.org/media/branding-bag.png">
+    <meta property="og:url" content="https://wiimart.org/upload">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="WiiMart, Wii Shop, homebrew">
+    <meta name="theme-color" content="#1164E9">
+    <link rel="stylesheet" href="meta/main.css">
+    <link rel="stylesheet" href="meta/upload.css">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+<body>
+<div id="backgroundd" style="display:none;"></div><div id="wscspinnerbg" style="display:none;"><img id="wscspinner" src="/meta/grey-loader.png" alt=""><img id="wscspinnershadow" src="/meta/grey-loader.png" alt=""></div><div class="box" id="bgmplayer" data-audio-src="/meta/shop.wav" style="display:none;" title="BGM player">  <div id="bgmplayerBG"></div> <div id="mainplayer"><p id="bgmplrtitle">bgm plr..</p><button type="button" id="shopbgm" aria-pressed="false" title="Enable audio autoplay in your browser for it to continue playing throughout the website.">Ply?</button><button type="button" id="closebgm">Close</button></div>   </div>
+
+<h1><a href="/">WiiMart</a></h1>
+<nav><a href="install" class="btn">Install</a> <a href="dlc" class="btn">DLC</a> <a href="support" class="btn">Support</a> <a href="titles" class="btn">Titles</a> <span class="active">Upload</span> <a href="specials" class="btn">Specials</a> <a href="credits" class="btn">Credits</a> <a href="https://discord.gg/wiimart-1346485785284575335" class="btn" aria-label="Discord"><img src="meta/em-discord.svg" class="platform" alt=""></a> <a href="https://github.com/WiiMart" class="btn" aria-label="GitHub"><img src="meta/em-github.svg" class="platform" alt=""></a></nav>
+
+<div class="row">
+    <div class="box" id="who" data-view="form checking refused sent" hidden>
+        <span><img id="avatar" alt=""> Logged in as <b data-text="user"></b></span>
+        <a href="my-uploads">My uploads</a>
+        <a href="#" id="logout">Log out</a>
+    </div>
+
+    <div class="box" data-view="login" hidden>
+        <h2>Log in to upload</h2>
+        <img src="media/martyna-looking.png" alt="" style="width:170px;max-width:60%;">
+        <p><a href="#" class="btn big" data-login data-no-spinner><svg viewBox="0 0 800 803" aria-hidden="true"><path fill="currentColor" d="m677.68 142.49c-51.79-24.23-107.16-41.84-165.05-51.87-7.11 12.86-15.42 30.15-21.14 43.9q-92.31-13.88-182.92 0c-5.72-13.75-14.22-31.04-21.39-43.9-57.95 10.03-113.39 27.7-165.17 52-104.46 157.84-132.77 311.76-118.61 463.49 69.28 51.74 136.41 83.16 202.42 103.73 16.3-22.43 30.83-46.27 43.35-71.4-23.84-9.06-46.69-20.25-68.27-33.23 5.73-4.24 11.33-8.67 16.74-13.24 131.63 61.57 274.66 61.57 404.72 0 5.47 4.57 11.07 9 16.73 13.24-21.64 13.05-44.54 24.23-68.39 33.29 12.52 25.07 26.99 48.97 43.35 71.4 66.07-20.56 133.27-51.99 202.55-103.79 16.61-175.9-28.38-328.4-118.92-463.62zm-410.57 370.31c-39.52 0-71.92-36.89-71.92-81.82 0-44.92 31.71-81.87 71.92-81.87 40.2 0 72.61 36.89 71.92 81.87 0.06 44.93-31.72 81.82-71.92 81.82zm265.78 0c-39.51 0-71.92-36.89-71.92-81.82 0-44.92 31.71-81.87 71.92-81.87 40.21 0 72.61 36.89 71.92 81.87 0 44.93-31.71 81.82-71.92 81.82z"/></svg>Log in with Discord</a></p>
+    </div>
+
+    <div class="box" data-view="missing" hidden>
+        <h2>You are not in the WiiMart server</h2>
+        <p><a href="https://discord.gg/wiimart-1346485785284575335" class="btn big" target="_blank" rel="noopener noreferrer">Join the server</a></p>
+        <p><a href="upload">Try again</a></p>
+    </div>
+
+    <div class="box" data-view="banned" hidden>
+        <h2>You are banned from the WiiMart server</h2>
+    </div>
+
+    <div class="box" data-view="muted" hidden>
+        <h2>You are muted in the WiiMart server</h2>
+        <p><a href="upload">Try again</a></p>
+    </div>
+
+    <div class="box" data-view="admin" hidden>
+        <h2>Uploads are only open to WiiMart admins</h2>
+        <p><a href="upload">Try again</a></p>
+    </div>
+
+    <div class="box" data-view="offline" hidden>
+        <h2>Uploads are offline</h2>
+        <p><a href="upload">Try again</a></p>
+    </div>
+
+    <div class="box flush" data-view="form" hidden>
+        <header class="bar" aria-label="Upload a ROM">Upload a ROM</header>
+        <form id="uploadForm" novalidate>
+            <div class="field">
+                <label for="rom">WAD</label>
+                <div class="drop">
+                    <p id="pickEmpty"><b class="blue">Choose a file</b> or drop it here</p>
+                    <div id="pickBusy" hidden>
+                        <p class="name" data-text="file"></p>
+                        <progress id="pickBar" max="100" value="0" aria-label="Upload progress"></progress>
+                    </div>
+                    <div id="pickDone" hidden>
+                        <img id="pickIcon" alt="Icon from the WAD">
+                        <p><b data-text="file"></b> <span data-text="size"></span></p>
+                    </div>
+                    <input type="file" id="rom" accept=".wad">
+                </div>
+                <p class="err" id="errFile" role="alert" hidden></p>
+            </div>
+            <div class="field">
+                <label for="romTitle">Title</label>
+                <input type="text" id="romTitle" maxlength="60" autocomplete="off">
+                <p class="err" id="errTitle" role="alert" hidden></p>
+            </div>
+            <div class="field">
+                <label for="romText">Description</label>
+                <textarea id="romText" maxlength="1000"></textarea>
+                <p class="err" id="errText" role="alert" hidden></p>
+            </div>
+            <div class="mid">
+                <button type="submit" class="big">Upload</button>
+                <p class="err" id="errSend" role="alert" hidden></p>
+            </div>
+        </form>
+    </div>
+
+    <div class="box" data-view="checking" hidden>
+        <h2>Checking</h2>
+        <img class="spin" src="meta/grey-loader.png" alt="">
+        <p class="name" data-text="title"></p>
+    </div>
+
+    <div class="box" data-view="refused" hidden>
+        <h2>Upload refused</h2>
+        <p class="name" data-text="title"></p>
+        <p class="refused" data-text="reason"></p>
+        <p><button type="button" class="big" id="change">Change it</button></p>
+    </div>
+
+    <div class="box" data-view="sent" hidden>
+        <img class="mascot" src="media/martyna-hello.gif" alt="">
+        <h2>Sent!</h2>
+        <p><span class="name" data-text="title"></span> is waiting for approval.</p>
+        <p><a href="my-uploads" class="btn big">My uploads</a></p>
+        <p><button type="button" id="another">Upload another</button></p>
+    </div>
+</div>
+
+<footer><p>The WiiMart Team is not affiliated with Nintendo or any related parties. To contact, please send an email to <a href="mailto:complaints@wiimart.org"><b>complaints@wiimart.org</b></a>.</p></footer>
+
+</body>
+</html>
