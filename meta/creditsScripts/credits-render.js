@@ -19,7 +19,9 @@
         Website: "meta/ico-web.png",
         Bluesky: "meta/ico-bsky.png",
         Twitter: "meta/ico-twt.png",
-        Discord: "meta/ico-discord.png"
+        Discord: "meta/ico-discord.png",
+        Twitch: "meta/ico-twitch.png",
+        GBATemp: "meta/ico-gbatemp.png",
     };
 
     /**

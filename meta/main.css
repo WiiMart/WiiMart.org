@@ -6,7 +6,8 @@ div.row {width:50%;margin:auto}
 div.box {line-height:23.3px;background-color:white;border:solid 2px #34BEED;border-radius:5px;box-shadow:0 0 10px #2525255d;box-sizing:border-box;text-align:center;margin:0 auto;padding:5px;margin-top:8px;overflow:auto;}
 #backgroundd {position:fixed;top:0;left:0;width:100%;height:100%;background-image:url('/meta/fadebg-wmw.png');background-size:cover;z-index:999;user-select:none;pointer-events:none;}
 h1 {margin-bottom:10px;}
-nav {margin-bottom:20px;line-height:35px;white-space:nowrap;overflow:hidden;overflow-x:auto;scrollbar-width:none;}
+nav {margin-bottom:20px;line-height:20px;white-space:nowrap;overflow:hidden;overflow-x:auto;scrollbar-width:none;gap:6px;display:flex;justify-content:center;align-items:center;}
+nav a.btn {margin-bottom:0;}
 nav a img.platform {height:20px;vertical-align:middle;padding-bottom:1px;}
 footer {color:white;text-shadow: 0px 0px 17px #000000, 0px 0px 20px #000000, 0px 0px 20px #000000, 0px 0px 20px #000000;}
 footer a {color:white}

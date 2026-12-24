@@ -13,6 +13,7 @@ const { category, personnel, socialBtn, renderCredits } = window.Credits;
 
 // Shop Developers
 category.start("#4fa7ff", "Shop Developers");
+
 personnel.add(
     "Ocarina",
     "is the creator of WiiMart! He began working on it after the unsuccess of Rii Shop. As the owner, he maintains the shop entirely.",
@@ -22,6 +23,7 @@ personnel.add(
     socialBtn("https://www.youtube.com/@Epicboss16", "YouTube"),
     socialBtn("extras/whatsapp.jpg", "WhatsApp")
 );
+
 category.end();
 
 // Discord Staff (includes moderators and admins)
@@ -30,6 +32,7 @@ category.end();
 
 // Contributors
 category.start("#784fff", "Contributors");
+
 personnel.add(
     "Saulfabreg",
     "is one of the Virtual Console inject creators. They've made injects for Nintendo 64 and NES.",
@@ -39,6 +42,7 @@ personnel.add(
     socialBtn("https://x.com/saulfabregwiivc", "Twitter"),
     socialBtn("https://www.youtube.com/@saulfabregwiivc", "YouTube")
 );
+
 category.end();
 
 // WiiMart Beta Testers
